@@ -7,7 +7,7 @@
 <meta name="darkreader-lock">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#12181b">
-<title>Satranç</title>
+<title>Satranç vol²</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js"></script>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0e1512"><link rel="apple-touch-icon" href="icon-192.png">
 <script>(function(){function add(m){try{var a=JSON.parse(localStorage.getItem('satranc-errlog')||'[]');a.push(new Date().toISOString().slice(5,19)+' '+m);localStorage.setItem('satranc-errlog',JSON.stringify(a.slice(-40)))}catch(e){}}addEventListener('error',function(e){add((e.message||'hata')+' @'+String(e.filename||'').split('/').pop()+':'+e.lineno)});addEventListener('unhandledrejection',function(e){add('promise: '+(e.reason&&(e.reason.message||e.reason.code||e.reason)))})})()</script>
@@ -150,7 +150,7 @@ input[type=range]{padding:0;width:100%;accent-color:var(--acc);height:28px;lette
 .pl .btn{padding:10px 14px;font-size:16px}
 .pv{display:flex;width:80px;height:46px;flex:none;border-radius:8px;overflow:hidden}
 .pv .p{width:40px;height:46px;font-size:34px;display:flex;align-items:center;justify-content:center;padding:0}
-.pv .p:first-child{background:var(--light)}.pv .p:last-child{background:var(--dark)}
+.pv .p:first-child{background-color:var(--light)}.pv .p:last-child{background-color:var(--dark)}
 #status{flex:1;min-width:0;text-align:center;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bar{width:var(--bs,calc(100vw - 8px));max-width:100%;padding:5px 12px;border-radius:10px;background:var(--panel);color:var(--mute);font-size:13px;border-left:4px solid transparent}
 .bar.on{color:var(--ink);border-left-color:var(--acc)}
@@ -248,6 +248,21 @@ body.arena #rot{display:none!important}
  body.arena #zmBtn,body.arena #zlBtn{display:none}
  body.arena #musicBtn.ig{display:none}
 }
+.sig{margin-top:auto;padding-top:10px;font-size:12px;letter-spacing:1.2px;color:var(--mute);opacity:.75;text-align:center}
+body.blind .board .p,body.blind .capt,body.blind .sc{visibility:hidden}
+.rev button#revPgn{min-width:48px;font-size:14px}
+@media (orientation:landscape) and (min-width:700px){
+ body.arena #game:not([hidden]){gap:3px 12px;--aw:min(calc(100vh - 40px),64vw)}
+ body.arena #topBar,body.arena #botBar{padding:2px 10px;font-size:12px}
+ body.arena .bar .av{width:18px;height:18px;font-size:10px;margin-right:5px}
+ body.arena .bar .ecgc{height:16px;width:48px;margin:0 4px}
+}
+.pv .p.inl{display:block;position:relative;padding:0;font-size:0}
+.pv .p.inl svg{display:block;width:100%;height:100%}
+.pv .p.im{display:block;width:40px;height:46px;background-size:contain;background-position:center;background-repeat:no-repeat}
+#adm{background:transparent;pointer-events:none}
+#adm .card{pointer-events:auto;border:1px solid var(--acc);box-shadow:0 12px 40px #000c}
+#adm h2{cursor:grab;touch-action:none;margin:0 0 8px;padding:4px 0;text-align:center}
 </style>
 <link rel="icon" type="image/png" href="icon-192.png">
 </head>
@@ -255,7 +270,7 @@ body.arena #rot{display:none!important}
 <canvas id="bgfx"></canvas>
 
 <div class="screen" id="menu" hidden>
-  <h1>Satranç</h1>
+  <h1 style="font-size:clamp(34px,10.5vw,64px)">Satranç vol²</h1>
   <canvas id="menuEcg" class="ecgc" height="56"></canvas>
   <button class="prof" id="profBtn"><span class="av" id="mAv"></span><span><b id="mName"></b><small>Profil · istatistik</small></span></button>
   <button class="btn pri" id="resumeBtn" hidden>Maça devam et</button>
@@ -273,6 +288,7 @@ body.arena #rot{display:none!important}
     <button id="menuHist"><span>⟲</span><small>Geçmiş</small></button>
     <button id="menuTheme"><span><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span><small>Ayarlar</small></button>
   </div>
+  <div class="sig">v2.5 • Powered by AetherCore</div>
 </div>
 
 <div class="screen" id="profile" hidden>
@@ -328,7 +344,6 @@ body.arena #rot{display:none!important}
   <button class="btn pri" id="gBtn" style="justify-content:center">Google ile giriş yap</button>
   <div id="onBox" style="display:contents" hidden>
     <div class="toggles" style="max-width:420px"><button class="btn sec" id="onTm"></button><button class="btn sec" id="onCol"></button></div>
-    <div id="roomBox" style="display:flex;flex-direction:column;gap:8px;width:100%;max-width:420px"><button class="btn pri" id="roomNew" style="justify-content:center">Özel oda oluştur</button><div style="display:flex;gap:8px"><input id="roomIn" maxlength="6" placeholder="ODA KODU" style="flex:1;font-size:18px;letter-spacing:3px"><button class="btn sec" id="roomJoin" style="width:auto;justify-content:center;padding:10px 16px">Katıl</button></div><div id="roomInfo" class="sub" hidden></div></div>
     <button class="btn pri" id="roomNew" style="justify-content:center">Özel oda oluştur</button>
     <div id="roomBox" hidden style="width:100%;max-width:420px;background:var(--panel);border:1px solid #2c3b40;border-radius:12px;padding:10px;text-align:center;display:flex;flex-direction:column;gap:6px;align-items:center"></div>
     <div style="display:flex;gap:8px;width:100%;max-width:420px"><input id="roomIn" maxlength="5" placeholder="ODA KODU" autocomplete="off" style="flex:1;font-size:16px;letter-spacing:4px"><button class="btn sec" id="roomJoin" style="width:auto;justify-content:center;padding:10px 16px">Katıl</button></div>
@@ -370,7 +385,7 @@ body.arena #rot{display:none!important}
 
 <div class="screen" id="game" hidden>
   <div class="top"><button id="menuBtn">Menü</button><button id="zmBtn" aria-label="Zoom modu">Zoom</button><button id="zlBtn" hidden>Kilitle</button><button id="thBtn" aria-label="Ayarlar" style="display:flex;align-items:center"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" style="display:block"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button><div id="status"></div><button id="resBtn">Çekil</button>
-    <div class="rev" id="revBar" hidden><button id="revPrev">⬅</button><div id="revCnt"></div><button id="revNext">➔</button><button id="revAna">Analiz</button><button id="revExit">Sonuç</button></div></div>
+    <div class="rev" id="revBar" hidden><button id="revPrev">&lt;</button><div id="revCnt"></div><button id="revNext">&gt;</button><button id="revPgn">PGN</button><button id="revAna">Analiz</button><button id="revExit">Sonuç</button></div></div>
   <div id="lnTxt" hidden></div>
   <div class="bar" id="topBar"></div>
   <div id="zwrap"><div id="boards"></div></div>
@@ -394,6 +409,7 @@ body.arena #rot{display:none!important}
   <div class="toggles"><button class="btn sec" id="vibBtn"></button><button class="btn sec" id="arwBtn"></button></div>
   <div class="toggles"><button class="btn sec" id="fxBtn"></button><button class="btn sec" id="coordBtn"></button></div>
   <div class="toggles"><button class="btn sec" id="dotsBtn"></button><button class="btn sec" id="spkBtn"></button></div>
+  <div class="toggles"><button class="btn sec" id="bfBtn"></button></div>
   <button id="perfBtn" hidden></button>
   <div class="toggles"><button class="btn sec" id="pm1Btn"></button><button class="btn sec" id="pm2Btn"></button></div>
   <p class="sub" style="margin:0;font-size:12px">Donma olursa: 1. mod hafif CSS, 2. mod EKG ve animasyonları kapatır.</p>
@@ -757,6 +773,7 @@ function render(anim){
 function status(){
   const c=G.chess,t=c.turn();let s;
   if(G.over)return;
+  if(G.mode==='puzzle'&&G.pi===-2&&G.dly){$('#status').textContent='Günün bulmacası · Lichess'+(G.dly.rt?' · '+G.dly.rt:'');return}
   if(G.mode==='puzzle'){$('#status').textContent=G.lsn!=null?'Ders '+(G.lsn+1)+' · '+LESSONS[G.lsn].t:`Bulmaca ${G.pi+1} · ${G.pzLeft} hamlede mat`;return}
   if(c.in_checkmate()){const w=opp(t);return end(winMsg(w,'Şah mat!'),'mate')}
   if(c.in_stalemate())return end('PAT (Beraberlik)! Hamle kalmadı ama şah çekilmiyor.','draw');
@@ -765,6 +782,7 @@ function status(){
   if(c.in_draw())return end('Elli hamle kuralı — oyun berabere.','draw');
   s=G.mode==='lan'?(t===G.my?'Senin sıran':'Rakibin sırası'):G.mode==='ai'?(t===G.p1?'Senin sıran':'Bilgisayar düşünüyor…'):(t==='w'?'Beyaz oynuyor':'Siyah oynuyor');
   if(c.in_check())s+=' · Şah!';
+  if(TH.bf){const H=c.history({verbose:true});if(H.length){const L=sanList(H);s+=' · Son: '+L[L.length-1]}}
   $('#status').textContent=s;
 }
 function end(msg,kind){
@@ -876,6 +894,8 @@ function setPly(k){
 $('#revBtn').onclick=()=>{$('#end').hidden=true;hdr(true);G.rv=null;setPly(G.hist.length)};
 $('#revPrev').onclick=()=>setPly(G.rv.k-1);
 $('#revNext').onclick=()=>setPly(G.rv.k+1);
+$('#revPgn').onclick=()=>openPGN();
+addEventListener('keydown',e=>{if(!G.rv||$('#revBar').hidden||!$('#pgn').hidden)return;if(e.key==='ArrowLeft'){e.preventDefault();setPly(G.rv.k-1)}else if(e.key==='ArrowRight'){e.preventDefault();setPly(G.rv.k+1)}else if(e.key==='Home'){e.preventDefault();setPly(0)}else if(e.key==='End'){e.preventDefault();setPly(G.hist.length)}});
 $('#revExit').onclick=()=>{if(G.replay){toMenu();return}G.rv=null;hdr(false);render();$('#end').hidden=false};
 
 /* ---------- Satranç saati ---------- */
@@ -927,6 +947,7 @@ function pieceHTML(id,t,c,up){
   }
   return `<span class="p ${c} pc-${id}${up?' up':''}">${S.draw(t,c)}</span>`;
 }
+function pvPiece(id,t,c){return pieceHTML(id,t,c)}
 const BOARD_THEMES=[
  {n:'Klasik yeşil',l:'#d6dcc6',d:'#587a6c'},{n:'Ahşap',l:'#ecd8b4',d:'#a98159'},{n:'Kahve',l:'#e6cfaa',d:'#7a4f33'},
  {n:'Modern gri-mavi',l:'#dfe4e8',d:'#6b8399'},{n:'Mor gece',l:'#d3cbe3',d:'#6a5a96'},{n:'Mermer',l:'#ebebeb',d:'#8b9099'},
@@ -945,7 +966,7 @@ function openTheme(){
   const bs=$('#boardSw');bs.innerHTML='';
   BOARD_THEMES.forEach((b,i)=>{const x=document.createElement('button');x.title=b.n;x.style.background=`linear-gradient(135deg,${b.l} 50%,${b.d} 50%)`;x.className=i===TH.board?'on':'';x.onclick=()=>{TH.board=i;applyTheme();openTheme()};bs.append(x)});
   const pl=$('#pieceSw');pl.innerHTML='';
-  Object.keys(PIECE_SETS).forEach(id=>{const x=document.createElement('button');x.className='btn sec'+(id===TH.piece?' on':'');x.innerHTML=`<span class="pv">${pieceHTML(id,'n','w')}${pieceHTML(id,'n','b')}</span><span>${PIECE_SETS[id].name}</span>`;x.onclick=()=>{TH.piece=id;applyTheme();openTheme()};pl.append(x)});
+  Object.keys(PIECE_SETS).forEach(id=>{const x=document.createElement('button');x.className='btn sec'+(id===TH.piece?' on':'');x.innerHTML=`<span class="pv">${pvPiece(id,'n','w')}${pvPiece(id,'n','b')}</span><span>${PIECE_SETS[id].name}</span>`;x.onclick=()=>{TH.piece=id;applyTheme();openTheme()};pl.append(x)});
   $('#theme').hidden=false;
 }
 $('#menuTheme').onclick=$('#thBtn').onclick=openTheme;
@@ -1160,6 +1181,7 @@ function openGM(){
   if(solo&&!G.over)add('Hamleyi geri al',undoLast);
   if(G.mode!=='lan'&&!G.over)add('İpucu göster',showHint);
   if(G.mode==='lan'&&!G.over){add('Geri alma iste',reqUndo);add('Hızlı mesaj',openMsgs)}
+  add('Körleme Modu: '+(TH.bf?'Açık':'Kapalı'),()=>{TH.bf=TH.bf?0:1;saveTH();applyView();syncSettings();toast('Körleme Modu '+(TH.bf?'açık':'kapalı'));if(G.chess&&G.boards.length)render()});
   if(G.mode!=='puzzle')add('Hamle listesi',openPGN);
   if(G.mode!=='puzzle'&&!G.over)add('Beraberlik öner',offerDraw);
   if(G.mode==='puzzle')add(G.lsn!=null?'Ders listesi':'Bulmaca listesi',()=>{G.over=true;if(G.lsn!=null){buildLearn();show('learn')}else{buildPuzzles();show('puzzle')}});
@@ -1180,6 +1202,7 @@ function showHint(){
   if(G.over||G.thinking||G.mode==='lan')return;
   if(G.mode==='ai'&&G.chess.turn()!==G.p1)return;
   if(G.lsn!=null&&G.mode==='puzzle'){const mv=LESSONS[G.lsn].ok[0];G.hint={from:mv.slice(0,2),to:mv.slice(2,4)};render();return}
+  if(G.mode==='puzzle'&&G.pi===-2&&G.dly){const e=G.dly.sol[G.dly.i];if(e){G.hint={from:e.slice(0,2),to:e.slice(2,4)};render()}return}
   if(G.mode==='puzzle'){const m=mateMove(G.chess,G.pzLeft);if(m){G.hint={from:m.from,to:m.to};render()}return}
   toast('İpucu hesaplanıyor…');
   window.__hint&&window.__hint();
@@ -1200,13 +1223,21 @@ function sanList(H){
     s+=c.in_checkmate()?'#':c.in_check()?'+':'';out.push(s)}
   return out}
 function pgnMoves(){let mv='';sanList(G.chess.history({verbose:true})).forEach((s,i)=>{mv+=(i%2?'':(i/2+1)+'. ')+s+' '});return mv.trim()}
-function openPGN(){$('#pgnTxt').textContent=pgnMoves()||'(henüz hamle yok)';$('#pgn').hidden=false}
+function pgnResult(){let r=G.res;if(!r||r==='*'){const c=G.chess;if(c.in_checkmate())r=c.turn()==='w'?'0-1':'1-0';else if(G.over&&c.in_draw())r='1/2-1/2';else r='*'}return r}
+function pgnText(){
+  const d=new Date(),ds=`${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,'0')}.${String(d.getDate()).padStart(2,'0')}`,r=pgnResult();
+  const q=x=>String(x).replace(/\\/g,'').replace(/"/g,"'");
+  const hd=`[Event "Satranç vol²"]\n[Site "Satranç vol²"]\n[Date "${ds}"]\n[Round "-"]\n[White "${q(name('w'))}"]\n[Black "${q(name('b'))}"]\n[Result "${r}"]\n`;
+  const tk=[];sanList(G.chess.history({verbose:true})).forEach((m,k)=>{if(k%2===0)tk.push((k/2+1)+'.');tk.push(m)});tk.push(r);
+  let line='',out=[];tk.forEach(t=>{if(line&&(line+' '+t).length>80){out.push(line);line=t}else line=line?line+' '+t:t});if(line)out.push(line);
+  return hd+'\n'+out.join('\n')+'\n'}
+function openPGN(){$('#pgnTxt').textContent=G.chess.history().length?pgnText():'(henüz hamle yok)';$('#pgn').hidden=false}
 $('#pgnClose').onclick=()=>{$('#pgn').hidden=true};$('#endPgn').onclick=openPGN;
 $('#pgnCopy').onclick=async()=>{
-  const d=new Date(),ds=`${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,'0')}.${String(d.getDate()).padStart(2,'0')}`,r=G.res||'*';
-  const txt=`[Event "Satranç VOL²"]\n[Date "${ds}"]\n[White "${name('w')}"]\n[Black "${name('b')}"]\n[Result "${r}"]\n\n${pgnMoves()} ${r}`;
-  try{await navigator.clipboard.writeText(txt)}catch(e){const t=document.createElement('textarea');t.value=txt;document.body.append(t);t.select();document.execCommand('copy');t.remove()}
-  toast('PGN kopyalandı')};
+  const txt=pgnText();let ok=false;
+  try{await navigator.clipboard.writeText(txt);ok=true}catch(e){}
+  if(!ok){try{const t=document.createElement('textarea');t.value=txt;t.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.append(t);t.focus();t.select();t.setSelectionRange(0,txt.length);ok=document.execCommand('copy');t.remove()}catch(e){}}
+  if(ok)toast('PGN kopyalandı');else prompt('PGN:',txt)};
 /* beraberlik teklifi */
 function askDraw(txt,yes,no){$('#drawT').textContent=txt;$('#draw').hidden=false;
   $('#drawYes').onclick=()=>{$('#draw').hidden=true;yes()};$('#drawNo').onclick=()=>{$('#draw').hidden=true;no&&no()}}
@@ -1222,11 +1253,13 @@ function offerDraw(){
 function buildPuzzles(){
   const g=$('#pzGrid');g.innerHTML='';
   PUZZLES.forEach((p,i)=>{const b=document.createElement('button'),ok=TH.pz.includes(i);b.className=ok?'ok':'';b.innerHTML=(ok?'✓':i+1)+`<small>Mat ${p[1]}</small>`;b.onclick=()=>startPuzzle(i);g.append(b)});
-  $('#pzSub').textContent=`${TH.pz.length} / ${PUZZLES.length} çözüldü`;
+  const LZ=lzList();LZ.forEach((z,k)=>{const b=document.createElement('button'),ok=(TH.dz||[]).includes(z.id);b.className=ok?'ok':'';b.innerHTML=(ok?'✓':'L'+(k+1))+`<small>${z.rt?z.rt:'Lichess'}</small>`;b.title='Lichess günlük · '+z.d;b.onclick=()=>startLz(k);g.append(b)});
+  $('#pzSub').textContent=`${TH.pz.length} / ${PUZZLES.length} çözüldü`+(LZ.length?` · Lichess: ${LZ.filter(z=>(TH.dz||[]).includes(z.id)).length} / ${LZ.length}`:'');dzLabel();
 }
 function startPuzzle(i){const p=PUZZLES[i];G.lsn=null;$('#pzDoneT').textContent='ÇÖZÜLDÜ!';G.mode='puzzle';G.pi=i;G.pzLeft=p[1];G.tm=0;G.inc=0;G.dev='phone';startGame(null,p[0])}
 function puzzleAfter(m){
   if(G.lsn!=null)return lessonAfter(m);
+  if(G.pi===-2&&G.dly)return dailyAfter(m);
   const c=G.chess;if(m.color!==G.p1)return;
   if(c.in_checkmate()){
     G.over=true;sfx('mate',1);setTimeout(()=>{haptic('mate');shake(2)},420);setTimeout(confetti,1500);
@@ -1240,14 +1273,14 @@ function puzzleAfter(m){
     setTimeout(()=>{c.undoMove();G.thinking=false;G.hint=null;clearSel();render()},850);
   }
 }
-$('#menuPuzzle').onclick=()=>{buildPuzzles();show('puzzle')};
+$('#menuPuzzle').onclick=()=>{buildPuzzles();show('puzzle');dzGet().then(dzLabel)};
 $('#pzNext').onclick=()=>G.lsn!=null?startLesson(G.lsn+1):startPuzzle(G.pi+1);
 $('#pzList').onclick=()=>{$('#pzDone').hidden=true;if(G.lsn!=null){buildLearn();show('learn')}else{buildPuzzles();show('puzzle')}};
 /* ses / his ayarları */
 function syncSettings(){$('#volR').value=TH.vol==null?100:TH.vol;
   const o=(k,t)=>t+': '+(k?'Açık':'Kapalı');
   $('#vibBtn').textContent=o(TH.vib,'Titreşim');$('#arwBtn').textContent=o(TH.arw,'Hamle oku');$('#fxBtn').textContent=o(TH.fx!==0,'Arka plan efekti');
-  $('#coordBtn').textContent=o(TH.coord!==0,'Koordinatlar');$('#dotsBtn').textContent=o(TH.dots!==0,'Hamle noktaları');$('#spkBtn').textContent=o(TH.spk,'Sesli hamle');$('#perfBtn').textContent=o(TH.perf,'Performans modu (yavaş cihazlar)')}
+  $('#coordBtn').textContent=o(TH.coord!==0,'Koordinatlar');$('#dotsBtn').textContent=o(TH.dots!==0,'Hamle noktaları');$('#spkBtn').textContent=o(TH.spk,'Sesli hamle');$('#bfBtn').textContent=o(TH.bf,'Körleme Modu');$('#perfBtn').textContent=o(TH.perf,'Performans modu (yavaş cihazlar)')}
 $('#volR').onchange=()=>{TH.vol=+$('#volR').value;saveTH();sfx('move')};
 $('#vibBtn').onclick=()=>{TH.vib=TH.vib?0:1;saveTH();syncSettings();haptic('cap')};
 $('#arwBtn').onclick=()=>{TH.arw=TH.arw?0:1;saveTH();syncSettings();if(G.chess&&G.boards.length)render()};
@@ -1273,7 +1306,7 @@ function dragInit(){
   G.boards.forEach((b,i)=>{
     b.el.style.touchAction='none';
     b.el.addEventListener('pointerdown',e=>{
-      if(G.zoom||G.over||G.rv||(e.pointerType==='mouse'&&e.button>0))return;
+      if(TH.bf||G.zoom||G.over||G.rv||(e.pointerType==='mouse'&&e.button>0))return;
       const se=e.target.closest('.sq');if(!se)return;
       const sq=se.dataset.sq,c=G.chess,p=c.get(sq),t=c.turn();
       if(!p||p.color!==t)return;
@@ -1371,8 +1404,8 @@ function applyPackCss(){const k=PACKS[TH.theme]||PACKS[0],r=document.documentEle
 function pickPack(i){const k=PACKS[i];TH.theme=i;TH.board=k.b;TH.piece=k.p;applyPackCss();applyTheme();fxStart()}
 function buildPacks(){const bx=$('#packSw');bx.innerHTML='';PACKS.forEach((k,i)=>{const b=document.createElement('button');b.className=i===TH.theme?'on':'';
   b.style.background=`linear-gradient(135deg,${k.pn} 45%,${k.acc} 46%)`;b.textContent=k.n;b.onclick=()=>{pickPack(i);buildPacks();openTheme()};bx.append(b)})}
-function applyView(){document.body.classList.toggle('nocoord',TH.coord===0);document.body.classList.toggle('nodots',TH.dots===0)}
-[['fxBtn',()=>{TH.fx=TH.fx===0?1:0;fxStart()}],['coordBtn',()=>{TH.coord=TH.coord===0?1:0}],['dotsBtn',()=>{TH.dots=TH.dots===0?1:0}],['spkBtn',()=>{TH.spk=TH.spk?0:1;if(TH.spk)speak('Sesli hamle açık')}]].forEach(([id,f])=>{$('#'+id).onclick=()=>{f();saveTH();applyView();syncSettings()}});
+function applyView(){document.body.classList.toggle('blind',!!TH.bf);document.body.classList.toggle('nocoord',TH.coord===0);document.body.classList.toggle('nodots',TH.dots===0)}
+[['fxBtn',()=>{TH.fx=TH.fx===0?1:0;fxStart()}],['coordBtn',()=>{TH.coord=TH.coord===0?1:0}],['dotsBtn',()=>{TH.dots=TH.dots===0?1:0}],['spkBtn',()=>{TH.spk=TH.spk?0:1;if(TH.spk)speak('Sesli hamle açık')}],['bfBtn',()=>{TH.bf=TH.bf?0:1}]].forEach(([id,f])=>{$('#'+id).onclick=()=>{f();saveTH();applyView();syncSettings()}});
 /* arka plan efektleri */
 const FX={cv:$('#bgfx'),cx:null,p:[],t:'',raf:0,last:0,W:0,H:0,ss:null};
 function fxSize(){const d=Math.min(2,window.devicePixelRatio||1);FX.W=innerWidth;FX.H=innerHeight;if(FX.cv.width!==Math.round(FX.W*d)){FX.cv.width=Math.round(FX.W*d);FX.cv.height=Math.round(FX.H*d)}FX.cx.setTransform(d,0,0,d,0,0)}
@@ -1481,7 +1514,58 @@ $('#trVol').oninput=()=>{TH.mvol=+$('#trVol').value;saveTH();trVolume()};
 $('#ambBtn').onclick=()=>{TH.mus=TH.mus?0:1;saveTH();if(TH.mus&&!G.uplay&&$('#game').hidden)musicPlay();else if(!TH.mus)musicStop(.6);buildTracks()};
 $('#trClose').onclick=()=>{$('#mus').hidden=true};
 /* günlük bulmaca */
-$('#pzDaily').onclick=()=>startPuzzle(Math.floor(Date.now()/864e5)%PUZZLES.length);
+/* Lichess günlük bulmaca: internet varsa resmi bulmaca, yoksa yerel/Firebase listesi */
+const DZ_KEY='satranc-daily',dzDay=()=>new Date().toISOString().slice(0,10);
+function lzList(){try{return JSON.parse(localStorage.getItem('satranc-lzl')||'[]')}catch(e){return[]}}
+function lzAdd(B,d){if(!B)return;const L=lzList();if(L.some(x=>x.id===B.id))return;L.push({id:B.id,fen:B.fen,sol:B.sol,rt:B.rt,d});try{localStorage.setItem('satranc-lzl',JSON.stringify(L.slice(-366)))}catch(e){}}
+function dzCache(){try{return JSON.parse(localStorage.getItem(DZ_KEY)||'null')}catch(e){return null}}
+function sanFind(c,san){
+  san=String(san).replace(/[+#!?]/g,'');const L=c.legal();
+  if(/^(O-O-O|0-0-0)$/.test(san))return L.find(m=>m.piece==='k'&&m.flags==='q')||null;
+  if(/^(O-O|0-0)$/.test(san))return L.find(m=>m.piece==='k'&&m.flags==='k')||null;
+  const r=/^([KQRBN])?([a-h])?([1-8])?x?([a-h][1-8])(?:=?([QRBNqrbn]))?$/.exec(san);if(!r)return null;
+  const pc=(r[1]||'P').toLowerCase(),pr=r[5]?r[5].toLowerCase():null;
+  return L.find(m=>m.piece===pc&&m.to===r[4]&&(!r[2]||m.from[0]===r[2])&&(!r[3]||m.from[1]===r[3])&&((m.promotion||null)===pr))||null}
+function dzBuild(p){
+  try{const c=new Chess(),tk=String((p.game&&p.game.pgn)||'').split(/\s+/).filter(t=>t&&!/^\d+\.+$/.test(t));
+    for(const t of tk){const m=sanFind(c,t);if(!m||!c.move({from:m.from,to:m.to,promotion:m.promotion||'q'}))return null}
+    const sol=p.puzzle&&p.puzzle.solution;if(!sol||!sol.length)return null;
+    if(!c.legal().some(m=>m.from+m.to===sol[0].slice(0,4)))return null;
+    return{fen:c.fen(),sol:sol.slice(),id:p.puzzle.id,rt:p.puzzle.rating}}catch(e){return null}}
+async function dzGet(){
+  const k=dzDay(),C=dzCache();if(C&&C.d===k&&C.p){const B0=dzBuild(C.p);if(B0){lzAdd(B0,k);return C.p}}
+  try{const ac=new AbortController(),to=setTimeout(()=>ac.abort(),7000);
+    const r=await fetch('https://lichess.org/api/puzzle/daily',{headers:{Accept:'application/json'},signal:ac.signal,cache:'no-store'});clearTimeout(to);
+    if(!r.ok)return null;const p=await r.json();if(!dzBuild(p))return null;
+    try{localStorage.setItem(DZ_KEY,JSON.stringify({d:k,p}))}catch(e){}lzAdd(dzBuild(p),k);return p}catch(e){return null}}
+function dzLabel(){const b=$('#pzDaily');if(!b||b.dataset.busy)return;const C=dzCache(),ok=C&&C.d===dzDay()&&C.p&&C.p.puzzle;
+  b.textContent=ok?'Günün bulmacası · Lichess'+((TH.dz||[]).includes(C.p.puzzle.id)?' ✓':''):'Günün bulmacası'}
+async function startDaily(){
+  const b=$('#pzDaily');b.dataset.busy=1;b.textContent='Yükleniyor…';
+  const p=await dzGet();delete b.dataset.busy;dzLabel();
+  const B=p&&dzBuild(p);
+  if(!B){toast('Çevrimdışı: yerel bulmaca açıldı');return startPuzzle(Math.floor(Date.now()/864e5)%PUZZLES.length)}
+  launchDaily(B)}
+function launchDaily(B){
+  G.lsn=null;$('#pzDoneT').textContent='ÇÖZÜLDÜ!';G.mode='puzzle';G.pi=-2;G.pzLeft=1;G.tm=0;G.inc=0;G.dev='phone';
+  G.dly={sol:B.sol.slice(),i:0,id:B.id,rt:B.rt};startGame(null,B.fen)}
+function startLz(k){const B=lzList()[k];if(B)launchDaily(B)}
+function dailyAfter(m){
+  const D=G.dly,c=G.chess;if(m.color!==G.p1)return;
+  const ex=D.sol[D.i],ok=c.in_checkmate()||(ex&&m.from+m.to===ex.slice(0,4)&&(ex.length<5||m.promotion===ex[4]));
+  if(ok){
+    D.i++;
+    if(D.i>=D.sol.length||c.in_checkmate()){
+      G.over=true;sfx('mate');haptic('cap');setTimeout(confetti,400);
+      TH.dz=(TH.dz||[]).filter(x=>x!==D.id);TH.dz.push(D.id);TH.dz=TH.dz.slice(-60);saveTH();
+      $('#pzNext').hidden=true;setTimeout(()=>{$('#pzDone').hidden=false},1100);return}
+    G.thinking=true;
+    setTimeout(()=>{G.thinking=false;const r=D.sol[D.i];D.i++;doMove(r.slice(0,2),r.slice(2,4),r[4]||undefined)},650);
+  }else{
+    G.thinking=true;toast('Yanlış hamle, tekrar dene');
+    setTimeout(()=>{c.undoMove();G.thinking=false;G.hint=null;clearSel();render()},850)}}
+$('#pzDaily').onclick=startDaily;
+setTimeout(()=>{dzGet().then(dzLabel)},2500);
 /* öğren */
 const LESSONS=[
  {t:'Piyon',fen:'4k3/8/8/8/8/8/4P3/4K3 w - -',txt:'Piyon ileri gider; ilk hamlesinde iki kare gidebilir. Piyonu e4\'e oyna.',ok:['e2e4','e2e3']},
@@ -1911,20 +1995,30 @@ function banUid(uid,name){if(!FB.admin||!uid)return;const r=prompt((name||'Kulla
  FB.db.ref('bans/'+uid).set({n:name||'',by:FB.u.uid,t:ts(),r:r||''}).then(()=>FB.db.ref('presence/'+uid).remove()).then(()=>toast('Banlandı')).catch(()=>toast('Yetki yok'))}
 function mk(){if($('#adm'))return;const d=document.createElement('div');d.className='modal';d.id='adm';d.hidden=true;
  d.innerHTML='<div class="card" style="max-height:92vh;overflow:auto;max-width:420px"><h2>Admin paneli</h2><div class="toggles"><button class="btn sec" data-t="g">Canlı</button><button class="btn sec" data-t="u">Kullanıcı</button><button class="btn sec" data-t="m">Motor</button><button class="btn sec" data-t="p">Bulmaca</button></div><div class="lst" id="admBody" style="max-height:52vh"></div><button class="btn sec" id="admX" style="justify-content:center">Kapat</button></div>';
- document.body.append(d);const p=document.createElement('div');p.id='spP';p.hidden=true;document.body.append(p);
+ document.body.append(d);
+ const card=d.querySelector('.card'),hd=card.querySelector('h2');hd.textContent='Admin paneli · sürükle';
+ let ox=0,oy=0,dg=null;card.style.transform='translate(0px,0px)';
+ const clamp=()=>{const r=card.getBoundingClientRect(),W=innerWidth,H=innerHeight;let dx=0,dy=0;if(r.left<4)dx=4-r.left;if(r.right>W-4)dx=W-4-r.right;if(r.top<4)dy=4-r.top;if(r.bottom>H-4)dy=H-4-r.bottom;if(dx||dy){ox+=dx;oy+=dy;card.style.transform=`translate(${ox}px,${oy}px)`}};
+ hd.addEventListener('pointerdown',e=>{dg={x:e.clientX-ox,y:e.clientY-oy,id:e.pointerId};try{hd.setPointerCapture(e.pointerId)}catch(_){}hd.style.cursor='grabbing'});
+ hd.addEventListener('pointermove',e=>{if(!dg||e.pointerId!==dg.id)return;ox=e.clientX-dg.x;oy=e.clientY-dg.y;card.style.transform=`translate(${ox}px,${oy}px)`;clamp()});
+ const up=e=>{dg=null;hd.style.cursor='grab'};hd.addEventListener('pointerup',up);hd.addEventListener('pointercancel',up);
+ addEventListener('resize',()=>{if(!d.hidden)clamp()});
+ const hide=()=>{d._keep=false;d.hidden=true};
+ new MutationObserver(()=>{if(d.hidden&&d._keep)d.hidden=false}).observe(d,{attributes:true,attributeFilter:['hidden']});
+ const p=document.createElement('div');p.id='spP';p.hidden=true;document.body.append(p);
  p.onclick=e=>{const b=e.target.closest('[data-a]');if(!b||!SA||!SA.g)return;const g=SA.g,a=b.dataset.a;
   if(a==='bw'||a==='bb'){const wu=g.wc==='h'?g.h:g.g,bu=g.wc==='h'?g.g:g.h,wn=g.wc==='h'?g.hn:g.gn,bn=g.wc==='h'?g.gn:g.hn;a==='bw'?banUid(wu,wn):banUid(bu,bn)}
   else if(a==='st')FB.db.ref('games/'+SA.gid+'/st').set('stopped').then(()=>toast('Maç durduruldu'),()=>toast('Yetki yok'));
   else if(a==='x')show('menu')};
- $('#admX').onclick=()=>{d.hidden=true;ADMOFF.forEach(f=>f());ADMOFF=[]};
+ $('#admX').onclick=()=>{hide();ADMOFF.forEach(f=>f());ADMOFF=[]};
  d.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tab=b.dataset.t;drawAd()});
  $('#admBody').onclick=e=>{const b=e.target.closest('[data-a]');if(!b||!FB.admin)return;const i=b.dataset.i,a=b.dataset.a;
-  if(a==='w'){d.hidden=true;spec(i)}
+  if(a==='w'){hide();spec(i)}
   else if(a==='s'){FB.db.ref('games/'+i+'/st').set('stopped').then(()=>toast('Maç durduruldu'),()=>toast('Yetki yok'))}
   else if(a==='b')banUid(i,(AD.u[i]||{}).n);
   else if(a==='ub'){FB.db.ref('bans/'+i).remove().catch(()=>toast('Yetki yok'))}
   else if(a==='dl'){DEL=!DEL;drawAd();if(DEL&&G.mode==='ai'&&G.started)aiTurn()}
-  else if(a==='hn'){d.hidden=true;hint()}
+  else if(a==='hn'){hide();hint()}
   else if(a==='pv')pzVerify();else if(a==='ps')pzSave()}}
 function drawAd(){const b=$('#admBody');if(!b)return;document.querySelectorAll('#adm [data-t]').forEach(x=>x.classList.toggle('on',x.dataset.t===tab));let h='';if(tab==='p'&&$('#pzF'))return;
  const bt=(a,i,t,c)=>`<button class="btn ${c||'sec'}" data-a="${a}" data-i="${esc(i)}" style="width:auto;padding:7px 11px;font-size:13px">${t}</button>`;
@@ -1935,7 +2029,7 @@ function drawAd(){const b=$('#admBody');if(!b)return;document.querySelectorAll('
  else if(tab==='p')h=pzForm();
  else h=`<p class="sub">Canlı maçta "İzle + AI" ile motor her hamleyi analiz eder; isabet oranı ve ortalama kayıptan şüphe puanı çıkarır. Bu yalnızca bir ipucudur, karar sana aittir.</p><button class="btn sec" data-a="dl" style="justify-content:center">Motora devret (çevrimdışı): ${DEL?'Açık':'Kapalı'}</button><button class="btn sec" data-a="hn" style="justify-content:center">Motor ipucu (çevrimdışı)</button>`;
  b.innerHTML=h}
-function admOpen(){if(!FB.admin)return;mk();$('#adm').hidden=false;ADMOFF.forEach(f=>f());ADMOFF=[];
+function admOpen(){if(!FB.admin)return;mk();$('#adm')._keep=true;$('#adm').hidden=false;ADMOFF.forEach(f=>f());ADMOFF=[];
  [['games','g',FB.db.ref('games').orderByChild('st').equalTo('live')],['users','u',FB.db.ref('users')],['bans','b',FB.db.ref('bans')],['banhits','h',FB.db.ref('banhits')],['suspects','s',FB.db.ref('suspects')]].forEach(([n,k,r])=>{
   const f=s=>{AD[k]=s.val()||{};drawAd()};r.on('value',f,()=>{});ADMOFF.push(()=>r.off('value',f))});drawAd()}
 $('#admBtn').onclick=admOpen;$('#admQ').onclick=()=>{tab='m';admOpen()};
@@ -2047,7 +2141,7 @@ if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0)navigator
  if(nw)nw.addEventListener('statechange',()=>{if(nw.state==='installed'&&navigator.serviceWorker.controller)askDraw('Yeni sürüm hazır. Şimdi yenilensin mi?',()=>location.reload(),()=>{})})})}).catch(()=>{});
 
 /* ---- Tanılama: sürüm, hata günlüğü, motor testi, yedek ---- */
-const VER='2.4.0';
+const VER='2.5.0';
 const elog=()=>{try{return JSON.parse(localStorage.getItem('satranc-errlog')||'[]')}catch(e){return[]}};
 function report(){return ['Satranç vol² '+VER,location.href,navigator.userAgent,screen.width+'x'+screen.height+' dpr'+devicePixelRatio,'Ağ: '+(NET?'açık':'kapalı'),
  'Firebase: '+(lp?(FB.u?'giriş yapıldı'+(FB.admin?' (admin)':''):'giriş yok'):'yüklenmedi'),'Motor: '+ENGMODE,'Performans modu: '+(TH.pm||0),
