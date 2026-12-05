@@ -2721,16 +2721,16 @@ const want=()=>(TH.view==='3d'||TH.view==='holo')&&allow()&&!Q('#game').hidden;
 function loadThree(){
   if(window.THREE)return Promise.resolve();
   if(S.loading)return S.loading;
-  S.loading=new Promise((res,rej)=>{
+  let to=0;
+  const p=new Promise((res,rej)=>{
     const done=()=>window.THREE?res():rej(new Error('THREE yok'));
     const viaTag=()=>{const sc=document.createElement('script');sc.src=CDN;sc.onload=done;sc.onerror=()=>rej(new Error('yüklenemedi'));document.head.appendChild(sc)};
     const inject=t=>{const sc=document.createElement('script');sc.text=t;document.head.appendChild(sc);done()};
-    const to=setTimeout(()=>rej(new Error('zaman aşımı')),25000);
-    const fin=p=>p.then(()=>clearTimeout(to),()=>clearTimeout(to));
+    to=setTimeout(()=>rej(new Error('zaman aşımı')),25000);
     if(!('caches' in window)){viaTag();return}
-    caches.open('satranc-3d-v1').then(c=>c.match(CDN).then(r=>r?r.text():fetch(CDN,{mode:'cors'}).then(f=>{if(!f.ok)throw 0;c.put(CDN,f.clone());return f.text()}))).then(inject).catch(()=>viaTag());
-    fin(S.loading)});
-  return S.loading}
+    caches.open('satranc-3d-v1').then(c=>c.match(CDN).then(r=>r?r.text():fetch(CDN,{mode:'cors'}).then(f=>{if(!f.ok)throw 0;c.put(CDN,f.clone());return f.text()}))).then(inject).catch(()=>viaTag())});
+  S.loading=p;p.then(()=>clearTimeout(to),()=>clearTimeout(to));
+  return p}
 /* ---------- parçalar ---------- */
 const PROF={
  p:[[0,0],[.34,0],[.36,.04],[.33,.1],[.22,.17],[.15,.3],[.12,.4],[.2,.45],[.2,.5],[.1,.53],[.15,.58],[.17,.65],[.13,.73],[.06,.77],[0,.78]],
@@ -2910,7 +2910,7 @@ function vwLab(){document.querySelectorAll('#vwRow [data-vw]').forEach(b=>b.clas
 document.querySelectorAll('#vwRow [data-vw]').forEach(b=>b.onclick=()=>{
   const v=b.dataset.vw;
   if(v!=='2d'&&G.boards&&G.boards.length===1&&G.mode==='same'&&G.dev==='tablet'){toast('İki tahtalı tablet modunda 3D kullanılamaz')}
-  TH.view=v;saveTH();vwLab();
+  TH.view=v;saveTH();vwLab();if(v!=='2d'&&!window.THREE){toast('3D motoru yükleniyor…');loadThree().then(()=>{S.loading=null;try{render()}catch(e){}}).catch(()=>fail())}
   if(v==='2d'){S.active=false;document.body.classList.remove('v3d');if(S.mount)S.mount.hidden=true;try{render()}catch(e){}}
   else{S.ready=S.ready&&S.mode===v;if(!Q('#game').hidden){try{render()}catch(e){}}else toast(v==='holo'?'3D Hologram bir sonraki maçta açılır':'3D Gerçekçi bir sonraki maçta açılır')}});
 const _ss=syncSettings;syncSettings=function(){_ss();vwLab()};
@@ -2956,6 +2956,7 @@ fx2.draw=function(t){
 function markIcons(){document.querySelectorAll('button svg').forEach(v=>{if(v.dataset.ia)return;v.dataset.ia='1';v.querySelectorAll('path,circle,line,polyline,rect,ellipse,polygon').forEach(e=>e.setAttribute('pathLength','1'))})}
 markIcons();let mt=0;new MutationObserver(()=>{clearTimeout(mt);mt=setTimeout(markIcons,250)}).observe(document.body,{childList:true,subtree:true});
 vwLab();
+if(TH.view==='3d'||TH.view==='holo')setTimeout(()=>{loadThree().then(()=>{S.loading=null;try{render()}catch(e){}}).catch(()=>{S.loading=null})},2500);
 })();
 </script>
 </body>
