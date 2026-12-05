@@ -424,6 +424,25 @@ body.v3d #boards .board{visibility:hidden}
 .b3r{position:absolute;right:6px;top:6px;z-index:2;width:34px;height:34px;padding:0;border-radius:10px;background:rgba(10,16,20,.62);border:1px solid var(--line);color:var(--acc);display:flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer}
 .b3h{position:absolute;left:8px;bottom:6px;font-size:11px;color:rgba(255,255,255,.75);background:rgba(0,0,0,.5);padding:3px 8px;border-radius:8px;transition:opacity .9s;pointer-events:none}
 .fxfog{position:absolute;z-index:3;pointer-events:none}
+
+#consent{z-index:300}#legal{z-index:310}#delModal,#repModal,#blkModal{z-index:305}
+.csc{max-width:420px;text-align:left}.csc h2,.csc .sub{text-align:center}
+.csx{font-size:13.5px;line-height:1.5;color:var(--mute);margin:0 0 10px}
+.csk{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.45;margin:10px 0;cursor:pointer}
+.csk input{width:20px;height:20px;margin-top:1px;accent-color:var(--acc);flex:none}
+.csk a{color:var(--acc);text-decoration:underline}
+.csc .btn{width:100%;max-width:none;margin-top:8px}.csc .btn:disabled{opacity:.45}
+.legBody{max-height:62vh;overflow-y:auto;text-align:left;padding-right:4px;-webkit-overflow-scrolling:touch}
+.legBody h3{font-size:14.5px;margin:14px 0 4px;color:var(--acc);font-family:inherit}
+.legBody p{font-size:13.5px;line-height:1.55;margin:0 0 8px;color:var(--ink)}.legBody .legm{color:var(--mute);font-size:12px;margin-top:14px}
+.legRow{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+.legRow .btn{padding:11px 8px;font-size:13.5px;justify-content:center;text-align:center}
+.btn.dng,.btn.dng small{color:#ff8a7a}.btn.dng.arm{border-color:#ff8a7a;background:#2a1a1a}
+#delModal .btn small,#delModal .btn span{display:block;text-align:left}#delModal .btn small{font-size:11.5px;color:var(--mute);margin-top:2px}
+.chH .chA{font-size:12px!important;color:var(--mute);border:1px solid var(--line)!important;border-radius:8px;padding:3px 8px;margin-left:6px;display:inline-flex!important;align-items:center;background:none;cursor:pointer}
+body.arena .apB #chatBox .chH button.chA{display:inline-flex!important}
+#chatBox .chH>span{flex:1}#chatBox .chH{gap:2px}
+.sr.blk{align-items:center}
 </style>
 <link rel="icon" type="image/png" href="icon-192.png">
 </head>
@@ -600,13 +619,37 @@ body.v3d #boards .board{visibility:hidden}
   <p class="sub" style="margin:6px 0 0">Uygulama</p>
   <button class="btn sec" id="dbgBtn"><span class="ic" style="font-size:24px"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span><span>Tanılama<small>Sürüm · hata günlüğü · yedek</small></span></button>
   <button class="btn sec" id="zReset">Zoom ayarını sıfırla</button>
-  <button class="btn pri" id="themeOk">Tamam</button></div></div>
+    <p class="sub" style="margin:10px 0 0">Yasal ve gizlilik</p><div class="legRow">
+   <button class="btn sec" data-leg="terms">Kullanıcı sözleşmesi</button>
+   <button class="btn sec" data-leg="privacy">Gizlilik politikası</button>
+   <button class="btn sec" data-leg="about">Hakkında ve lisanslar</button>
+   <button class="btn sec" id="blkBtn">Engellenen oyuncular</button>
+   <button class="btn sec" id="rstBtn">Yaş ve onayı yenile</button>
+   <button class="btn sec dng" id="delBtn">Hesabı ve verileri sil</button></div>
+<button class="btn pri" id="themeOk">Tamam</button></div></div>
 <div class="modal" id="rsg" hidden><div class="card"><h2 id="rsgT"></h2><div id="rsgBtns"></div></div></div>
 <div id="intro"><canvas id="ecg"></canvas><div id="itxt"><div id="ititle"></div><div id="isub">İKİ OYUNCULU · ONLINE · ÇEVRİMDIŞI</div></div></div>
 <div class="modal" id="gm" hidden><div class="card"><h2>Menü</h2><div id="gmBtns"></div></div></div>
 <div class="modal" id="pgn" hidden><div class="card"><h2>Hamle listesi</h2><div id="pgnTxt"></div><button class="btn pri" id="pgnCopy">Kopyala (PGN)</button><button class="btn sec" id="pgnClose">Kapat</button></div></div>
 <div class="modal" id="draw" hidden><div class="card"><h2 id="drawT"></h2><button class="btn pri" id="drawYes">Kabul et</button><button class="btn sec" id="drawNo">Reddet</button></div></div>
 <div class="modal" id="genLoad" hidden><div class="card"><h2 style="letter-spacing:1px">Bulmaca hazırlanıyor</h2><p class="sub">Sana özel, motorla doğrulanmış bir konum aranıyor…</p><button class="btn sec" id="genCancel">Vazgeç</button></div></div>
+<div class="modal" id="consent" hidden><div class="card csc">
+  <h2 style="margin:0">Satranç vol²</h2><p class="sub" style="margin:2px 0 8px">Başlamadan önce</p>
+  <p class="csx">Çevrimdışı bölümler herkese açıktır. Çevrimiçi özellikler (giriş, maç, arkadaşlar, sıralama, sohbet) için en az 13 yaşında olmalısın.</p>
+  <div class="seg" id="csAge"><button type="button" data-a="13">13 yaş ve üzeriyim</button><button type="button" data-a="0">13 yaşından küçüğüm</button></div>
+  <label class="csk"><input type="checkbox" id="csT"><span><a href="#" data-leg="terms">Kullanıcı Sözleşmesi</a>’ni okudum ve kabul ediyorum.</span></label>
+  <label class="csk"><input type="checkbox" id="csP"><span><a href="#" data-leg="privacy">Gizlilik Politikası</a>’nı okudum; verilerimin anlatıldığı şekilde (yurt dışındaki sunucular dahil) işlenmesini kabul ediyorum.</span></label>
+  <p class="csx" id="csMsg" hidden>Devam etmek için sözleşmeyi ve politikayı kabul etmelisin. Kabul etmiyorsan uygulamayı kapatabilirsin.</p>
+  <button class="btn pri" id="csGo" disabled style="justify-content:center">Kabul et ve başla</button>
+  <button class="btn sec" id="csNo" style="justify-content:center">Kabul etmiyorum</button>
+</div></div>
+<div class="modal" id="legal" hidden><div class="card"><h2 id="legTitle" style="margin:0 0 8px"></h2><div id="legBody" class="legBody"></div><button class="btn" id="legX" style="margin-top:10px;justify-content:center">Kapat</button></div></div>
+<div class="modal" id="delModal" hidden><div class="card"><h2 style="margin:0 0 4px">Verilerimi sil</h2><p class="sub" style="margin:0 0 8px">Neyi silmek istiyorsun?</p>
+  <button class="btn sec" id="delLocal"><span id="delLocalT">Bu cihazdaki verileri sil<small>Ayarlar, istatistikler, geçmiş, bulmaca ilerlemesi</small></span></button>
+  <button class="btn sec dng" id="delAcc"><span id="delAccT">Hesabımı ve çevrimiçi verilerimi sil<small>Giriş, arkadaşlar, sıralama kaydı, çevrimiçi profil</small></span></button>
+  <p class="sub" id="delMsg" style="min-height:1.2em"></p><button class="btn" id="delX" style="justify-content:center">Vazgeç</button></div></div>
+<div class="modal" id="repModal" hidden><div class="card"><h2 style="margin:0 0 4px">Oyuncuyu şikâyet et</h2><p class="sub" id="repWho" style="margin:0 0 8px"></p><div id="repList" class="lst"></div><button class="btn" id="repX" style="margin-top:8px;justify-content:center">Vazgeç</button></div></div>
+<div class="modal" id="blkModal" hidden><div class="card"><h2 style="margin:0 0 8px">Engellenen oyuncular</h2><div id="blkList" class="lst"></div><button class="btn" id="blkX" style="margin-top:8px;justify-content:center">Kapat</button></div></div>
 <div class="modal" id="pzDone" hidden><div class="card"><h2 id="pzDoneT" style="color:var(--acc);letter-spacing:1px">ÇÖZÜLDÜ!</h2><button class="btn pri" id="pzNext">Sonraki bulmaca</button><button class="btn sec" id="pzList">Bulmacalar</button></div></div>
 <div class="modal" id="scan" hidden><div class="card"><h2>QR kodu okut</h2><video id="scanV" playsinline muted></video><button class="btn sec" id="scanClose">Vazgeç</button></div></div>
 <div id="toast"></div>
@@ -2301,7 +2344,7 @@ if(typeof self!=='undefined'&&typeof window==='undefined'&&typeof importScripts=
 /* Firebase kuralları: firebase-rules.json dosyasını Realtime Database > Rules sekmesine yapıştır. Admin yetkisinin gerçek koruması o kurallardır. */
 /* ===== Satranç vol² · ONLINE (Firebase) · Admin · Performans · Görünüm · Müzik ===== */
 (()=>{
-const ADMIN='cayicmeyiunutmayin94@gmail.com';
+const ADMIN='eathercore94@gmail.com';
 /* apiKey ve appId: Firebase Konsolu > Proje ayarları > Web uygulaması > "SDK kurulumu ve yapılandırması" */
 const CFG={apiKey:'AIzaSyCL749zyIQpArMOqbyZ6TcdPBf6fhDpGqE',authDomain:'satranc-vol2.firebaseapp.com',databaseURL:'https://satranc-vol2-default-rtdb.firebaseio.com',projectId:'satranc-vol2',appId:'1:249907885686:web:18b0e001618e7bafae9157'};
 const FB={u:null,admin:false,off:[],db:null,auth:null,stopped:0};
@@ -2335,7 +2378,7 @@ async function onAuth(u){
  FB.db.ref('users/'+u.uid).update({n:my(),p:u.photoURL||'',t:ts()}).catch(()=>{});
  on(FB.db.ref('.info/connected'),s=>{if(s.val()){FB.db.ref('presence/'+u.uid).onDisconnect().remove();setPres(playing()?'playing':'online');if(playing()&&OG&&OG.C)OG.C.send({t:'sync',mv:movesList()})}});
  on(FB.db.ref('bans/'+u.uid),s=>{if(s.exists()){FB.auth.signOut();banned(s.val())}});
- on(FB.db.ref('invites/'+u.uid),s=>{const v=s.val();if(!v)return;s.ref.remove();if(Date.now()-(v.t||0)>90000||!v.gid||playing())return;
+ on(FB.db.ref('invites/'+u.uid),s=>{const v=s.val();if(!v)return;s.ref.remove();if(Date.now()-(v.t||0)>90000||!v.gid||playing()||(window.isBlocked&&window.isBlocked(v.fu)))return;
   askDraw((v.fn||'Bir oyuncu')+' seni online maça davet ediyor.',()=>accept(v),()=>{})});
  renderOn();netUI();if(FB.admin)admUI();ensureHandle(u);if(PR){const c=PR;PR=null;roomJoin(c)}}
 $('#gBtn').onclick=async()=>{try{await loadFB()}catch(e){toast(e==='cfg'?'Firebase ayarı eksik: dosyadaki CFG içine apiKey/appId ekle':'Firebase yüklenemedi');return}
@@ -2386,6 +2429,7 @@ function invite(uid){if(!FB.u||playing())return;cleanup();ogClose();const ref=FB
 function accept(v){cleanup();ogClose();const ref=FB.db.ref('games/'+v.gid);
  ref.child('g').set(FB.u.uid).then(()=>ref.child('gn').set(my())).then(()=>{begin(true,ref,v.fu);toast('Maça bağlanılıyor…')}).catch(()=>toast('Maça katılınamadı'))}
 $('#onList').onclick=e=>{const b=e.target.closest('[data-u]');if(b)invite(b.dataset.u)};
+window.__og=()=>OG;
 const _cl=cleanup;cleanup=function(){_cl();G.online=false;ogClose();chClear()};
 
 /* ---- Oyun kancaları ---- */
@@ -2957,6 +3001,89 @@ function markIcons(){document.querySelectorAll('button svg').forEach(v=>{if(v.da
 markIcons();let mt=0;new MutationObserver(()=>{clearTimeout(mt);mt=setTimeout(markIcons,250)}).observe(document.body,{childList:true,subtree:true});
 vwLab();
 if(TH.view==='3d'||TH.view==='holo')setTimeout(()=>{loadThree().then(()=>{S.loading=null;try{render()}catch(e){}}).catch(()=>{S.loading=null})},2500);
+})();
+</script>
+<script>
+/* ===== Yasal: ilk açılış onayı · yaş · sözleşme · silme · şikâyet · engelleme ===== */
+(function(){
+'use strict';
+const L=window.LEGAL={v:1,mail:'eathercore94@gmail.com',studio:'AetherCore',home:''};
+const DOCS={"terms": {"title": "Kullanıcı Sözleşmesi", "date": "5 Aralık 2026", "sec": [["1. Kapsam", ["“Satranç vol²” (“Uygulama”), AetherCore (“Geliştirici”) tarafından sunulan ücretsiz bir satranç uygulamasıdır. Uygulamayı kullanarak bu Kullanıcı Sözleşmesi’ni ve Gizlilik Politikası’nı kabul etmiş olursun. Kabul etmiyorsan Uygulamayı kullanma."]], ["2. Yaş şartı", ["Çevrimdışı bölümler (bilgisayara karşı oyun, aynı cihazda oyun, bulmacalar, dersler) her yaştan kullanılabilir.", "Çevrimiçi özellikler (Google ile giriş, çevrimiçi maç, arkadaşlar, sıralama, oyun içi sohbet) en az 13 yaşında olmayı gerektirir. 13–17 yaş arasındaki kullanıcılar bu özellikleri ebeveyn veya yasal vasilerinin bilgisi ve onayıyla kullanmalıdır. 13 yaşından küçük olduğunu belirtirsen çevrimiçi özellikler kapalı kalır."]], ["3. Hesap ve güvenlik", ["Çevrimiçi özellikler Google hesabınla giriş yapmanı gerektirir. Hesabının güvenliğinden ve hesabınla yapılan işlemlerden sen sorumlusun. Görünen adın ve profil bilgilerin başkalarına gösterilebilir; kişisel bilgilerini (telefon, adres, şifre vb.) adına, profiline veya sohbete yazma."]], ["4. Kurallar ve yasak davranışlar", ["Şunları yapmak yasaktır: hakaret, küfür, nefret söylemi, taciz, tehdit ve ayrımcılık; spam ve reklam; başkalarının kişisel bilgilerini paylaşmak; uygunsuz veya yanıltıcı ad ve profil fotoğrafı kullanmak; satranç motoru, başka bir kişi ya da yazılım yardımıyla çevrimiçi maç oynamak ve sıralamayı manipüle etmek (hile); bot, otomasyon veya hata istismarı; hizmeti aksatacak veya başkalarına zarar verecek her türlü kullanım."]], ["5. Şikâyet, engelleme ve moderasyon", ["Oyun içi sohbette bir oyuncuyu şikâyet edebilir veya engelleyebilirsin. Şikâyetler gözden geçirilir. Geliştirici, bu sözleşmeyi ihlal ettiğini düşündüğü kullanıcıların sohbetini kısıtlama, çevrimiçi hizmetlere erişimini geçici veya kalıcı olarak engelleme (ban) ve ilgili kayıtları silme hakkını saklı tutar. Bir karara itiraz etmek için {MAIL} adresine yazabilirsin."]], ["6. İçerik", ["Sohbet mesajların, görünen adın ve profil fotoğrafın sana aittir. Bunları yalnızca hizmetin çalışması (rakibine gösterme, arkadaş listesi, sıralama, moderasyon) için kullanmamıza izin vermiş olursun. Hukuka aykırı veya başkalarının haklarını ihlal eden içerik paylaşma."]], ["7. Fikri mülkiyet", ["Uygulamanın kodu, tasarımı ve özgün çizimleri Geliştirici’ye aittir. Uygulamayı kişisel ve ticari olmayan kullanım için sınırlı, devredilemez ve münhasır olmayan bir lisansla kullanabilirsin. Üçüncü taraf bileşenler ve taş setleri kendi lisanslarına tabidir; ayrıntılar Ayarlar → Yasal ve gizlilik → Hakkında ve lisanslar bölümündedir."]], ["8. Hizmetin niteliği", ["Uygulama “olduğu gibi” sunulur. Kesinti, hata veya veri kaybı yaşanabilir. Çevrimiçi özellikler üçüncü taraf hizmetlere (Google Firebase, PeerJS, Lichess) bağlıdır; bu hizmetlerin durması veya değişmesi Geliştirici’nin kontrolünde değildir. Elo, XP ve sıralama eğlence amaçlıdır, resmî bir derecelendirme değildir ve gerektiğinde sıfırlanabilir veya düzeltilebilir."]], ["9. Sorumluluğun sınırı", ["Yasaların izin verdiği ölçüde Geliştirici, Uygulamanın kullanımından veya kullanılamamasından doğan dolaylı zararlardan sorumlu değildir. Tüketici mevzuatından doğan, vazgeçilemez haklarına bu madde halel getirmez."]], ["10. Değişiklikler ve fesih", ["Bu sözleşme güncellenebilir; önemli değişikliklerde yeniden onayın istenebilir. İstediğin zaman Uygulamayı silebilir veya Ayarlar → Yasal ve gizlilik → Hesabı ve verileri sil bölümünden hesabını kapatabilirsin."]], ["11. Uygulanacak hukuk", ["Bu sözleşmeye Türkiye Cumhuriyeti hukuku uygulanır. Tüketici olarak başvuruda bulunma hakların saklıdır."]], ["12. İletişim", ["Sorular, itirazlar ve talepler için: {MAIL}"]]]}, "privacy": {"title": "Gizlilik Politikası", "date": "5 Aralık 2026", "sec": [["1. Veri sorumlusu", ["Veri sorumlusu AetherCore’dur (Uygulama: “Satranç vol²”). İletişim: {MAIL}. Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamındaki aydınlatma yükümlülüğünü de karşılar."]], ["2. Hangi verileri işliyoruz?", ["<b>Yalnızca cihazında kalan veriler:</b> ayarların (tema, taş seti, ses vb.), profil adın ve profil fotoğrafın, oyun geçmişin ve istatistiklerin, bulmaca ilerlemen, XP ve Elo puanların, kayıtlı maçların. Bunlar tarayıcı/uygulama depolamasında tutulur ve bize gönderilmez.", "<b>Google ile giriş yaparsan:</b> Firebase Authentication aracılığıyla adın, e-posta adresin, profil fotoğrafı bağlantın ve benzersiz kullanıcı kimliğin (UID).", "<b>Çevrimiçi özellikleri kullanırsan (Firebase Realtime Database):</b> görünen adın, profil fotoğrafı bağlantın, çevrimiçi/maçta durumun, arkadaş kodun ve arkadaş listen, gönderdiğin/aldığın davetler, Elo/XP/çözülen bulmaca/galibiyet sayın (sıralama için), çevrimiçi maçın hamleleri, oda bilgileri ve maç içi sohbet mesajları (maç kaydıyla birlikte tutulabilir), gönderdiğin şikâyetler (sohbetin son mesajları dahil).", "<b>LAN maçı:</b> iki cihaz, PeerJS aracılığıyla bağlanır; mesajlar ve hamleler cihazlar arasında doğrudan iletilir. Eşleşme için oluşturulan geçici oda kodu ve IP adresin PeerJS sunucusunda işlenir.", "<b>Teknik veriler:</b> IP adresin ve tarayıcı/cihaz bilgin, kullandığın üçüncü taraf hizmetlerin (Google/Firebase, PeerJS, Cloudflare cdnjs, Lichess) sunucu kayıtlarında işlenebilir.", "Uygulamada reklam, reklam kimliği, davranış takibi veya üçüncü taraf analitik aracı yoktur."]], ["3. Neden işliyoruz?", ["Oyun ve hesap işlevlerini sunmak; eşleşme, arkadaşlık ve sıralamayı çalıştırmak; sohbeti, şikâyetleri ve engellemeyi yönetmek; hile ve kötüye kullanımı önlemek; hataları gidermek."]], ["4. Hukuki sebepler", ["Sözleşmenin kurulması ve ifası, Geliştirici’nin meşru menfaati (güvenlik ve moderasyon), kanuni yükümlülükler ve Google ile giriş ile yurt dışına aktarım için açık rızan (ilk açılışta ve girişte verdiğin onay). Rızanı Ayarlar’dan hesabını silerek geri çekebilirsin."]], ["5. Üçüncü taraflar ve yurt dışına aktarım", ["<b>Google Firebase</b> (giriş ve çevrimiçi veritabanı): veriler Türkiye dışındaki sunucularda işlenebilir. <b>PeerJS</b> (LAN eşleşmesi) ve <b>Cloudflare cdnjs</b> (PeerJS ve 3D görünüm kütüphanelerinin yüklenmesi): IP adresin bu sunuculara iletilir. <b>Lichess</b> (günlük bulmaca): günlük bulmaca istenirken IP adresin lichess.org’a iletilir.", "Verilerini reklam amacıyla satmıyor veya kiralamıyoruz."]], ["6. Saklama süresi", ["Cihazındaki veriler sen silene kadar kalır. Çevrimiçi hesap verilerin hesabını silene kadar tutulur. Çevrimiçi maç kayıtları ve şikâyet kayıtları, inceleme ve güvenlik için gerekli süre boyunca saklanabilir; silinmesini {MAIL} adresinden isteyebilirsin."]], ["7. Çocukların gizliliği", ["Çevrimiçi özellikler 13 yaşından küçükler için kapalıdır ve bu yaş grubundan bilerek kişisel veri toplamayız. 13–17 yaş arasındaki kullanıcıların çevrimiçi özellikleri ebeveyn veya yasal vasisinin bilgisi ve onayıyla kullanması gerekir. 13 yaşından küçük bir çocuğun hesap oluşturduğunu fark edersen {MAIL} adresine yaz; ilgili veriler silinir."]], ["8. Haklarını nasıl kullanırsın?", ["KVKK madde 11 uyarınca verilerinin işlenip işlenmediğini öğrenme, bilgi talep etme, düzeltme, silme, işlemeye itiraz etme ve zararın giderilmesini isteme hakkına sahipsin.", "Uygulama içinden: Ayarlar → Yasal ve gizlilik → <b>Hesabı ve verileri sil</b>. Bu işlem çevrimiçi profilini, arkadaş listeni, davetlerini, sıralama kaydını ve arkadaş kodunu siler ve giriş hesabını kapatır. Başkalarının arkadaş listelerinde adının kalan kaydı ve maç kayıtları için {MAIL} adresine başvurabilirsin.", "Cihaz verilerini silmek için aynı bölümde “Bu cihazdaki verileri sil” seçeneği vardır."]], ["9. Güvenlik", ["Verilerin HTTPS üzerinden iletilir ve veritabanı erişim kuralları kullanıcıların yalnızca kendi verilerini değiştirebilmesi için sınırlandırılmıştır. Hiçbir sistemin mutlak güvenliği garanti edilemez."]], ["10. Değişiklikler", ["Bu politika güncellenebilir. Önemli değişikliklerde onayın yeniden istenebilir. Güncel metin her zaman Ayarlar → Yasal ve gizlilik bölümünde bulunur."]], ["11. İletişim", ["{MAIL}"]]]}, "about": {"title": "Hakkında ve lisanslar", "date": "5 Aralık 2026", "sec": [["Uygulama", ["<b>Satranç vol²</b> · v2.5", "AetherCore tarafından geliştirilmiştir."]], ["İletişim", ["Destek, şikâyet, itiraz ve veri talepleri: {MAIL}"]], ["Üçüncü taraf bileşenler", ["Google Firebase (giriş ve çevrimiçi veritabanı), PeerJS (MIT lisansı, LAN eşleşmesi), Three.js (MIT lisansı, 3D görünüm), Lichess günlük bulmaca (lichess.org açık verisi)."]], ["Taş setleri", ["Uygulamadaki bazı taş setleri (Kosal, California, Monarchy, Pixel, Rhosgfx) açık lisanslı sanatçı çalışmalarıdır; “2D Düz”, “Hacimli”, “Staunton”, “İnce Çizgi”, “Siluet” ve “Geometrik” setleri uygulamaya özgündür. Sanatçılara ve lisans sahiplerine teşekkür ederiz; lisans ayrıntıları için {MAIL} adresine yazabilirsin."]]]}};
+const Q=s=>document.querySelector(s),shut=m=>{m.classList.add('out');setTimeout(()=>{m.hidden=true;m.classList.remove('out')},200)};
+const mailx=t=>String(t).replace(/\{MAIL\}/g,'<a href="mailto:'+L.mail+'" style="color:var(--acc)">'+L.mail+'</a>');
+function openDoc(k){const d=DOCS[k];if(!d)return;Q('#legTitle').textContent=d.title;
+  Q('#legBody').innerHTML=d.sec.map(s=>'<h3>'+s[0]+'</h3>'+s[1].map(p=>'<p>'+mailx(p)+'</p>').join('')).join('')+(k==='about'?'':'<p class="legm">Son güncelleme: '+d.date+' · Sürüm '+L.v+'</p>');
+  Q('#legal').hidden=false;Q('#legBody').scrollTop=0}
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('[data-leg]');if(a){e.preventDefault();openDoc(a.dataset.leg)}});
+Q('#legX').onclick=()=>shut(Q('#legal'));
+/* ---- ilk açılış onayı ---- */
+let age=null;
+const okNow=()=>TH.ok&&TH.ok.v>=L.v,minor=()=>TH.ok&&TH.ok.a===0;
+function csUpd(){Q('#csGo').disabled=!(age!==null&&Q('#csT').checked&&Q('#csP').checked)}
+document.querySelectorAll('#csAge button').forEach(b=>b.onclick=()=>{age=+b.dataset.a;document.querySelectorAll('#csAge button').forEach(x=>x.classList.toggle('on',x===b));csUpd()});
+Q('#csT').onchange=Q('#csP').onchange=csUpd;
+Q('#csNo').onclick=()=>{Q('#csMsg').hidden=false};
+Q('#csGo').onclick=()=>{if(Q('#csGo').disabled)return;TH.ok={v:L.v,t:Date.now(),a:age};saveTH();shut(Q('#consent'));if(age===0)toast('13 yaş altı: çevrimiçi özellikler kapalı, çevrimdışı oyun serbest')};
+function csShow(){age=null;Q('#csT').checked=Q('#csP').checked=false;Q('#csMsg').hidden=true;document.querySelectorAll('#csAge button').forEach(x=>x.classList.remove('on'));csUpd();Q('#consent').hidden=false}
+if(!okNow())csShow();
+Q('#rstBtn').onclick=()=>{TH.ok=null;saveTH();csShow()};
+/* 13 yaş altı: çevrimiçi özellikler kapalı */
+document.addEventListener('click',e=>{if(!minor())return;const t=e.target.closest&&e.target.closest('#onBtn,#menuFriends,#menuScore,#pzScoreBtn,#gBtn');if(t){e.preventDefault();e.stopImmediatePropagation();toast('Bu özellik 13 yaş altı için kapalıdır')}},true);
+/* ---- engelleme ---- */
+window.isBlocked=u=>!!u&&(TH.blk||[]).some(b=>b.u===u);
+const og=()=>window.__og&&window.__og();
+const oppUid=()=>{const o=og();return o&&o.opp||null};
+function chkBlk(){const i=Q('#chIn');if(!i)return;const b=G.chBlk||isBlocked(oppUid());i.disabled=!!b;i.placeholder=b?'Bu oyuncuyu engelledin':'Mesaj yaz…'}
+function doBlock(){const u=oppUid();G.chBlk=true;
+  if(u&&!isBlocked(u)){TH.blk=(TH.blk||[]).concat([{u:u,n:String(G.opn||'Oyuncu').slice(0,24),t:Date.now()}]).slice(-200);saveTH()}
+  chkBlk();toast(u?'Oyuncu engellendi · davetleri ve mesajları gizlenir':'Bu maçta sohbet kapatıldı')}
+const _ci=window.__chatIn;if(_ci)window.__chatIn=function(t){if(G.chBlk||isBlocked(oppUid()))return;_ci(t)};
+const _sg=startGame;startGame=function(r,p){G.chBlk=false;return _sg(r,p)};
+function blkList(){const a=TH.blk||[];Q('#blkList').innerHTML=a.length?a.map((b,i)=>'<div class="sr blk"><span class="nm2"><b>'+esc(b.n||'Oyuncu')+'</b></span><button class="btn sec" data-ub="'+i+'" style="width:auto;padding:8px 12px;font-size:13px">Kaldır</button></div>').join(''):'<p class="sub">Engellediğin oyuncu yok.</p>';
+  Q('#blkList').querySelectorAll('[data-ub]').forEach(b=>b.onclick=()=>{TH.blk.splice(+b.dataset.ub,1);saveTH();blkList()})}
+Q('#blkBtn').onclick=()=>{blkList();Q('#blkModal').hidden=false};Q('#blkX').onclick=()=>shut(Q('#blkModal'));
+/* ---- şikâyet ---- */
+const WHY=['Hakaret / küfür','Taciz veya tehdit','Spam / reklam','Hile şüphesi','Uygunsuz ad veya fotoğraf','Diğer'];
+function openRep(){Q('#repWho').textContent=(G.opn||'Rakip')+' · neden şikâyet ediyorsun?';
+  Q('#repList').innerHTML=WHY.map((w,i)=>'<button class="row" data-w="'+i+'"><span>'+w+'</span></button>').join('');
+  Q('#repList').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>sendRep(WHY[+b.dataset.w]));Q('#repModal').hidden=false}
+Q('#repX').onclick=()=>shut(Q('#repModal'));
+function sendRep(why){
+  const F=window.FB,ou=oppUid(),chat=(Q('#chLst')?Q('#chLst').innerText:'').split('\n').filter(Boolean).slice(-8).join(' | ').slice(0,600);
+  shut(Q('#repModal'));
+  if(F&&F.u&&F.db&&ou){F.db.ref('reports').push({by:F.u.uid,bn:String(window.fbMy?fbMy():'').slice(0,24),ou:ou,on:String(G.opn||'').slice(0,40),why:why,chat:chat,t:window.fbTs?fbTs():Date.now()})
+    .then(()=>toast('Şikâyetin iletildi · teşekkürler')).catch(()=>toast('Şikâyet gönderilemedi, tekrar dene'))}
+  else{toast('Bu maçta sunucuya gönderilemiyor · e-posta açılıyor');
+    setTimeout(()=>{location.href='mailto:'+L.mail+'?subject='+encodeURIComponent('Şikâyet · Satranç vol²')+'&body='+encodeURIComponent('Neden: '+why+'\nOyuncu: '+(G.opn||'')+'\nSon mesajlar: '+chat)},600)}}
+/* sohbet başlığına Şikâyet / Engelle */
+function addChatBtns(){const h=Q('#chatBox .chH');if(!h||h.querySelector('.chA'))return;const x=h.querySelector('#chX');
+  const mk=(id,t,f)=>{const b=document.createElement('button');b.type='button';b.id=id;b.className='chA';b.textContent=t;b.onclick=f;h.insertBefore(b,x)};
+  mk('chRep','Şikâyet',openRep);
+  mk('chBlk','Engelle',()=>{const b=Q('#chBlk');if(!b.dataset.arm){b.dataset.arm=1;b.textContent='Emin misin?';setTimeout(()=>{delete b.dataset.arm;b.textContent='Engelle'},3500);return}delete b.dataset.arm;b.textContent='Engelle';doBlock()});
+  chkBlk()}
+new MutationObserver(()=>{addChatBtns();const b=Q('#chatBox');if(b&&b.classList.contains('open'))chkBlk()}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+/* ---- veri silme ---- */
+function arm(b,t,f){if(b.dataset.arm){clearTimeout(b._t);delete b.dataset.arm;b.classList.remove('arm');f();return}b.dataset.arm=1;b.classList.add('arm');const o=b.innerHTML;b.innerHTML='<span>Emin misin? Silmek için tekrar dokun</span>';b._t=setTimeout(()=>{delete b.dataset.arm;b.classList.remove('arm');b.innerHTML=o},4000)}
+Q('#delBtn').onclick=()=>{Q('#delMsg').textContent='';Q('#delModal').hidden=false};Q('#delX').onclick=()=>shut(Q('#delModal'));
+async function wipeLocal(){
+  try{const F=window.FB;if(F&&F.auth&&F.u)await F.auth.signOut()}catch(e){}
+  try{localStorage.clear();sessionStorage.clear()}catch(e){}
+  try{if(window.indexedDB&&indexedDB.databases){const d=await indexedDB.databases();d.forEach(x=>x.name&&indexedDB.deleteDatabase(x.name))}}catch(e){}
+  try{const k=await caches.keys();await Promise.all(k.map(x=>caches.delete(x)))}catch(e){}
+  try{const r=await navigator.serviceWorker.getRegistrations();r.forEach(x=>x.unregister())}catch(e){}
+  location.reload()}
+async function wipeAcc(){
+  const F=window.FB,M=Q('#delMsg');
+  if(!F||!F.u||!F.db){M.textContent='Önce Online bölümünden giriş yapmalısın.';return}
+  const u=F.u,id=u.uid,code=TH.mycode;M.textContent='Siliniyor…';
+  try{const ops=['users/'+id,'presence/'+id,'friends/'+id,'invites/'+id,'scores/'+id].map(p=>F.db.ref(p).remove());if(code)ops.push(F.db.ref('handles/'+code).remove());
+    await Promise.all(ops.map(p=>p.catch(()=>{})));await u.delete()}
+  catch(e){if(e&&e.code==='auth/requires-recent-login'){M.textContent='Çevrimiçi verilerin silindi. Hesabı tamamen kapatmak için çıkış yapıp yeniden giriş yap, sonra bu işlemi tekrarla.';try{await F.auth.signOut()}catch(_){}return}
+    M.textContent='Silme tamamlanamadı. İnternet bağlantını kontrol et veya '+L.mail+' adresine yaz.';return}
+  TH.mycode=null;saveTH();M.textContent='Hesabın ve çevrimiçi verilerin silindi.';toast('Hesabın silindi')}
+Q('#delLocal').onclick=function(){arm(this,0,wipeLocal)};Q('#delAcc').onclick=function(){arm(this,0,wipeAcc)};
+/* ---- itch.io / çerçeve içinde çalışma uyarısı ---- */
+try{if(window.top!==window.self){const h=Q('#online h2');if(h&&!Q('#ifrNote')){const p=document.createElement('p');p.id='ifrNote';p.className='sub';p.style.cssText='font-size:12.5px;max-width:420px';p.textContent='Bu pencerede Google girişi tarayıcı kısıtları yüzünden çalışmayabilir. Çevrimiçi özellikler için oyunu kendi sayfasında (tam ekran / yeni sekme) aç.';h.after(p)}}}catch(e){}
 })();
 </script>
 </body>
